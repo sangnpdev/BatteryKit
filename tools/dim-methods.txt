@@ -1,0 +1,8 @@
+AutoDim dim;bool hovering=false,dragging=false,inMenu=false,preview=false;
+bool dimAllowed(){return config.autoDim&&!config.clickThrough&&!dragging&&!inMenu&&!settings;}
+void dimAlpha(){SetLayeredWindowAttributes(window,0,(BYTE)std::clamp(dim.alpha,0.,255.),LWA_ALPHA);}
+void dimTimers(){KillTimer(window,71);KillTimer(window,72);if(dim.animating())SetTimer(window,72,15,nullptr);else if(dim.state==DimState::WaitingForIdle)SetTimer(window,71,(UINT)std::max<ULONGLONG>(1,dim.due>GetTickCount64()?dim.due-GetTickCount64():1),nullptr);}
+void dimReset(){preview=false;dim.reset(config.opacity);if(dimAllowed()&&!hovering)dim.wait(GetTickCount64(),config.idleSeconds);dimAlpha();dimTimers();}
+void dimEnter(){hovering=true;KillTimer(window,71);if(config.restoreHover&&!preview&&(dim.state==DimState::Dimmed||dim.state==DimState::FadingOut)){dim.fade(GetTickCount64(),config.opacity,config.fadeInMs,false);dimTimers();}else if(dim.state==DimState::WaitingForIdle)dim.state=DimState::Active;}
+void dimLeave(){hovering=false;if(dimAllowed()&&!preview){dim.wait(GetTickCount64(),config.idleSeconds);dimTimers();}}
+void dimTick(UINT_PTR id){if(id==73){KillTimer(window,73);dimReset();return;}auto now=GetTickCount64();if(id==71){KillTimer(window,71);POINT p;RECT r;GetCursorPos(&p);GetWindowRect(window,&r);if(PtInRect(&r,p)){dimEnter();return;}if(dimAllowed()&&!hovering){dim.fade(now,255.*config.idleOpacity/100,config.fadeOutMs,true);dimAlpha();dimTimers();}}else if(id==72){dim.sample(now);dimAlpha();if(!dim.animating()){if(dim.state==DimState::Active&&!hovering&&dimAllowed())dim.wait(now,config.idleSeconds);dimTimers();}}}

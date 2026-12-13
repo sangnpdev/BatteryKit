@@ -1,0 +1,12 @@
+from pathlib import Path
+p=Path('src/main.cpp');s=p.read_text(encoding='utf-8')
+s=s.replace('case WM_SIZE:if(app->target)app->target->Resize(D2D1::SizeU(LOWORD(l),HIWORD(l)));return 0;','case WM_SIZE:if(app->target)app->target->Resize(D2D1::SizeU(LOWORD(l),HIWORD(l)));InvalidateRect(h,nullptr,FALSE);UpdateWindow(h);return 0;')
+s=s.replace('case WM_LBUTTONUP:{app->dimReset();','case WM_LBUTTONUP:{if(app->config.displayMode!=3)return 0;app->dimReset();')
+s=s.replace('if(!app->config.locked&&p.y<60&&p.x<app->config.width-60)','if(!app->config.locked&&(app->config.displayMode!=3||(p.y<60&&p.x<app->config.width-60)))')
+s=s.replace('item(7,L"Exit");','item(8,L"Auto Collapse",app->config.autoCollapse);HMENU modes=CreatePopupMenu();const wchar_t* labels[]={L"Adaptive",L"Always Compact Vertical",L"Always Horizontal Pill",L"Classic"};for(int i=0;i<4;++i)AppendMenuW(modes,MF_STRING|(app->config.displayMode==i?MF_CHECKED:0),40+i,labels[i]);AppendMenuW(m,MF_POPUP,(UINT_PTR)modes,L"Display Mode");item(7,L"Exit");')
+s=s.replace('case 7:DestroyWindow','case 8:app->config.autoCollapse=!app->config.autoCollapse;break;case 40:case 41:case 42:case 43:app->config.displayMode=id-40;break;case 7:DestroyWindow')
+s=s.replace('280,800','180,800').replace('280–800','180–800')
+s=s.replace('255.*app->config.idleOpacity/100','app->config.opacity*app->config.idleOpacity/100.')
+s=s.replace('app->preview=true;app->dim.fade','app->preview=true;if(app->config.displayMode==0)app->layoutBegin(true);app->dim.fade')
+p.write_text(s,encoding='utf-8')
+p=Path('src/core.cpp');s=p.read_text(encoding='utf-8');s=s.replace('#undef NUM\n#define BOOL(k) c.k=', '#undef NUM\nif(!o.HasKey(L"displayMode")){c.width=240;c.fontSize=13;c.idleOpacity=40;c.fadeOutMs=300;}\n#define BOOL(k) c.k=');p.write_text(s,encoding='utf-8')

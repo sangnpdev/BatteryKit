@@ -1,0 +1,3 @@
+from pathlib import Path
+p=Path('src/core.cpp');s=p.read_text(encoding='utf-8');s=s.replace('if(!o.HasKey(L"idleOpacity"))c.idleOpacity=40;c.fadeOutMs=300;','if(!o.HasKey(L"idleOpacity")||c.idleOpacity==25)c.idleOpacity=40;if(c.fadeOutMs==400)c.fadeOutMs=300;');p.write_text(s,encoding='utf-8')
+p=Path('src/main.cpp');s=p.read_text(encoding='utf-8');s=s.replace('case WM_DISPLAYCHANGE:app->clamp();return 0;', 'case WM_DISPLAYCHANGE:app->origin={};app->size();return 0;');s=s.replace('app->size();return 0;}case WM_DISPLAYCHANGE','app->origin={};app->size();return 0;}case WM_DISPLAYCHANGE');p.write_text(s,encoding='utf-8')
