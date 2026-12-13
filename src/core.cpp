@@ -18,7 +18,7 @@ NUM(x,-32000,32000);NUM(y,-32000,32000);NUM(width,180,800);NUM(interval,15,300);
 if(c.collapseMs==220)c.collapseMs=150;
 if(!o.HasKey(L"displayMode")){c.width=240;c.fontSize=13;if(!o.HasKey(L"idleOpacity")||c.idleOpacity==25)c.idleOpacity=40;if(c.fadeOutMs==400)c.fadeOutMs=300;}
 #define BOOL(k) c.k=o.GetNamedBoolean(L#k,c.k)
-BOOL(autoCollapse);BOOL(animations);BOOL(showIcons);BOOL(showProgress);BOOL(showNames);BOOL(autoDim);BOOL(restoreHover);BOOL(top);BOOL(locked);BOOL(clickThrough);BOOL(light);BOOL(showFooter);BOOL(hideUnknown);BOOL(notifications);BOOL(fullscreen);BOOL(hidden);
+BOOL(startWithWindows);BOOL(autoHideNoDevices);BOOL(autoCollapse);BOOL(animations);BOOL(showIcons);BOOL(showProgress);BOOL(showNames);BOOL(autoDim);BOOL(restoreHover);BOOL(top);BOOL(locked);BOOL(clickThrough);BOOL(light);BOOL(showFooter);BOOL(hideUnknown);BOOL(notifications);BOOL(fullscreen);BOOL(hidden);
 #undef BOOL
 }catch(...){ }return c;}
 void saveConfig(const Config& c){JsonObject o;
@@ -26,10 +26,10 @@ void saveConfig(const Config& c){JsonObject o;
 NUM(schema);NUM(x);NUM(y);NUM(width);NUM(interval);NUM(warning);NUM(critical);NUM(fontSize);NUM(opacity);NUM(idleSeconds);NUM(idleOpacity);NUM(fadeInMs);NUM(fadeOutMs);NUM(displayMode);NUM(expandMs);NUM(collapseMs);NUM(iconSize);NUM(cornerRadius);NUM(anchor);NUM(backgroundOpacity);
 #undef NUM
 #define BOOL(k) o.SetNamedValue(L#k,JsonValue::CreateBooleanValue(c.k))
-BOOL(autoCollapse);BOOL(animations);BOOL(showIcons);BOOL(showProgress);BOOL(showNames);BOOL(autoDim);BOOL(restoreHover);BOOL(top);BOOL(locked);BOOL(clickThrough);BOOL(light);BOOL(showFooter);BOOL(hideUnknown);BOOL(notifications);BOOL(fullscreen);BOOL(hidden);
+BOOL(startWithWindows);BOOL(autoHideNoDevices);BOOL(autoCollapse);BOOL(animations);BOOL(showIcons);BOOL(showProgress);BOOL(showNames);BOOL(autoDim);BOOL(restoreHover);BOOL(top);BOOL(locked);BOOL(clickThrough);BOOL(light);BOOL(showFooter);BOOL(hideUnknown);BOOL(notifications);BOOL(fullscreen);BOOL(hidden);
 #undef BOOL
 atomicWrite(configRoot()/L"config.json",o.Stringify().c_str());}
 Preferences preference(const std::wstring& id){Preferences p;try{auto o=read(configRoot()/L"devices.json");if(o.HasKey(id)){auto d=o.GetNamedObject(id);p.alias=d.GetNamedString(L"alias",L"");p.visible=d.GetNamedBoolean(L"visible",true);p.order=(int)d.GetNamedNumber(L"order",0);}}catch(...){}return p;}
 void savePreference(const std::wstring& id,const Preferences& p){JsonObject o;try{o=read(configRoot()/L"devices.json");}catch(...){}JsonObject d;d.SetNamedValue(L"alias",JsonValue::CreateStringValue(p.alias));d.SetNamedValue(L"visible",JsonValue::CreateBooleanValue(p.visible));d.SetNamedValue(L"order",JsonValue::CreateNumberValue(p.order));o.SetNamedValue(id,d);atomicWrite(configRoot()/L"devices.json",o.Stringify().c_str());}
-std::wstring diagnostics(const std::vector<Device>& ds){std::wostringstream s;s<<L"BatteryKit 0.1.0 — battery diagnostics; identifiers redacted\n";for(auto& d:ds)s<<d.name<<L" | "<<d.provider<<L" | "<<d.connection<<L" | "<<d.status<<L" | VID/PID "<<std::hex<<d.vid<<L"/"<<d.pid<<L" usage "<<d.usagePage<<L"/"<<d.usage<<std::dec<<L" | battery "<<(d.battery?std::to_wstring(*d.battery):L"unavailable")<<L"\n";return s.str();}
+std::wstring diagnostics(const std::vector<Device>& ds){std::wostringstream s;s<<L"BatteryKit 0.1.0 — battery diagnostics; identifiers redacted\n";for(auto& d:ds)s<<d.name<<L" | "<<d.provider<<L" | "<<d.connection<<L" | "<<d.status<<L" | VID/PID "<<std::hex<<d.vid<<L"/"<<d.pid<<L" usage "<<d.usagePage<<L"/"<<d.usage<<std::dec<<L" | connection evidence "<<(d.connected==ConnectionState::Connected?L"confirmed":d.connected==ConnectionState::Disconnected?L"disconnected":L"unknown")<<L" | battery "<<(d.battery?std::to_wstring(*d.battery):L"unavailable")<<L"\n";return s.str();}
 }

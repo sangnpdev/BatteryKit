@@ -9,3 +9,5 @@ Layout fields (optional schema 1): displayMode 0 adaptive / 1 compact / 2 pill /
 Hover update: previous collapseMs default 220 migrates to 150. Other configured durations remain available. autoCollapse disables hover collapse when unchecked; autoDim controls opacity only.
 
 backgroundOpacity: integer 1–100, default 10; applies equally to both layouts. Independent of normal window opacity (80–255) and idleOpacity.
+
+General: startWithWindows defaults false (Registry state is authoritative); autoHideNoDevices defaults true. hidden means explicit user hide, never automatic hide. New fields are optional in schema 1.

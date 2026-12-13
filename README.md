@@ -26,3 +26,5 @@ Adaptive layout is the default: horizontal pill (34 DIP high) at startup, compac
 Release executable: build/Release/BatteryKit.exe. Portable package: BatteryKit-0.1.0-windows-x64.zip. See docs/UI_DESIGN.md and docs/layout-verification.json for measured layout and resource results.
 
 Background: #1E1E20 at 10% in both layouts with a 5% border. Text/icons/progress use independent opaque drawing. Background opacity previews in Settings; global Auto Dim remains separate. Shadow and blur are disabled.
+
+General Settings: Start with Windows uses the current-user Run key; Auto Hide When No Devices defaults on. Only confirmed connected peripherals are shown, including --% if battery is unavailable. Manual hide persists independently. See docs/GENERAL.md for receiver timeout/backoff and Windows startup limitations.

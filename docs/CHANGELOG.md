@@ -16,3 +16,6 @@ Adaptive starts collapsed, expands on hover, and immediately collapses on leave.
 
 ## Transparent background — 2026-12-14
 Separate 10% #1E1E20 background and 5% border from opaque text/icons/progress and global Auto Dim. Cached premultiplied layered surface; live background opacity setting. Shadow/blur disabled.
+
+## Startup and automatic visibility — 2026-12-14
+Added General startup registration and auto hide without connected peripherals. Explicit connection evidence separates unknown receiver state from connected battery-unavailable devices. Added Bluetooth watcher notifications on the existing worker, Registry tests, visibility integration tests and live resource measurements. Verified HID request/parser unchanged.

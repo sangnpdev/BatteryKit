@@ -9,3 +9,4 @@ Memory and CPU targets are not met in this sample. Windows Runtime discovery ini
 
 Final executable: 648192 bytes; portable ZIP before this final documentation note: 402558 bytes. Live interrupted-collapse restore passed. Screenshots were inspected for compact and pill output.
 Transparent DC renderer sample: working set 30,994,432 bytes, private bytes 8,699,904, 277 handles, 13 threads. This is a single sample, not a sustained benchmark or guarantee.
+General features Release sample (10 seconds each): visible working set 28,639,232 bytes, private 8,232,960; hidden manually through the same visibility shutdown path working set 28,884,992, private 9,355,264. Both 270 handles, 10 threads, sampled 0.0% one-core CPU. Hidden fixture auto-hide is tested separately; no physical no-device benchmark was performed. Short samples exclude sustained discovery/poll cost and are not a zero-CPU guarantee. Details: general-performance.json.

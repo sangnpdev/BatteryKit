@@ -1,0 +1,18 @@
+[
+  {
+    "state": "visible live providers",
+    "workingSetBytes": 28639232,
+    "privateBytes": 8232960,
+    "handles": 270,
+    "threads": 10,
+    "cpuOneCorePercent": 0.0
+  },
+  {
+    "state": "hidden manually (same timer shutdown path as auto hide)",
+    "workingSetBytes": 28884992,
+    "privateBytes": 9355264,
+    "handles": 270,
+    "threads": 10,
+    "cpuOneCorePercent": 0.0
+  }
+]
