@@ -1,0 +1,34 @@
+{
+  "expanded": {
+    "x": 0,
+    "y": 38,
+    "width": 240,
+    "height": 100,
+    "widthDIP": 240,
+    "heightDIP": 100,
+    "alpha": 245
+  },
+  "collapsed": {
+    "x": 0,
+    "y": 38,
+    "width": 185,
+    "height": 34,
+    "widthDIP": 185,
+    "heightDIP": 34,
+    "alpha": 98
+  },
+  "restored": {
+    "x": 0,
+    "y": 38,
+    "width": 240,
+    "height": 100,
+    "widthDIP": 240,
+    "heightDIP": 100,
+    "alpha": 245
+  },
+  "workingSet": 48205824,
+  "privateBytes": 33644544,
+  "threads": 20,
+  "handles": 799,
+  "cpuOneCorePercent": 0.0
+}
