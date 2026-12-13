@@ -1,0 +1,12 @@
+{
+  "timestamp": "2026-12-14T00:19:30.6663520+07:00",
+  "inputIdle": true,
+  "startupInputIdleMs": 521.3373,
+  "workingSetBytes": 65310720,
+  "privateBytes": 41480192,
+  "threads": 23,
+  "handles": 824,
+  "cpuPercentOneCore": 0.15611648917845458,
+  "sampleSeconds": 10.008552,
+  "exeBytes": 432640
+}

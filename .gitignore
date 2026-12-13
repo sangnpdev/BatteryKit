@@ -1,0 +1,10 @@
+build/
+dist/
+tools/ATK_tray/
+tools/*reference.html
+*.user
+/tools/taskbar-reference/
+/tools/research-repositories.json
+/docs/hardware-local.txt
+/_CPack_Packages/
+/*.zip
